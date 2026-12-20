@@ -351,6 +351,7 @@
       case2Phone: "assets/ecommerce-cover.webp",
       case3Nda: "assets/stay-cover.webp",
       case4: "assets/medcare-cover.webp",
+      gropyus: "assets/gropyus-cover.webp",
       poster1: "assets/poster-1.webp",
       poster2: "assets/poster-2.webp",
       poster3: "assets/poster-3.webp",
@@ -648,43 +649,42 @@
           <NdaModal open={ndaOpen} onClose={() => setNdaOpen(false)} />
           <div className="cases-row">
             <CaseCard
-              image={ASSETS.case1}
-              description="Led the product design of an AI-powered legal platform that streamlines patent essentiality analysis for attorneys."
+              image={ASSETS.gropyus}
+              description="Designed offline issue reporting for a construction-site app, so site managers can report problems anywhere, even with no signal, and trust they're saved."
               year="2026"
               delay={0}
-              href="ipmind.html"
+              href="gropyus.html"
               priority
             />
             <CaseCard
-              description="Crafted a connected B2C and B2B insurance platform that simplifies policy management, improves advisor workflows, and helps users make informed coverage decisions."
+              image={ASSETS.case1}
+              description="Led the product design of an AI-powered legal platform that streamlines patent essentiality analysis for attorneys."
               year="2026"
               delay={1}
-              onClick={() => setNdaOpen(true)}
-            >
-            <div className="case-img-wrap">
-  <img src={ASSETS.case3Nda} alt="" loading="lazy" decoding="async" />
-</div>
-             
-            </CaseCard>
+              href="ipmind.html"
+            />
           </div>
           <div className="cases-row">
             <CaseCard
+              description="Crafted a connected B2C and B2B insurance platform that simplifies policy management, improves advisor workflows, and helps users make informed coverage decisions."
+              year="2026"
+              delay={0}
+              onClick={() => setNdaOpen(true)}
+            >
+              <div className="case-img-wrap">
+                <img src={ASSETS.case3Nda} alt="" loading="lazy" decoding="async" />
+              </div>
+            </CaseCard>
+            <CaseCard
               description="Created an e-commerce platform for organic and seasonal fruits, designed to deliver a seamless shopping experience across mobile and desktop."
               year="2025"
-              delay={0}
+              delay={1}
               href="ecommerce.html"
             >
               <div className="case-img-wrap">
-  <img src={ASSETS.case2Main} alt="" loading="lazy" decoding="async" />
-</div>
+                <img src={ASSETS.case2Main} alt="" loading="lazy" decoding="async" />
+              </div>
             </CaseCard>
-            <CaseCard
-              image={ASSETS.case4}
-              description="Designed a healthcare management platform that simplifies administrative tasks and improves access to patient information, enabling more efficient care delivery."
-              year="2025"
-              delay={1}
-              href="medcare.html"
-            />
           </div>
         </section>
       );
