@@ -202,12 +202,16 @@
     }
     .sf-name svg { width: 30px; height: 30px; flex-shrink: 0; }
     .sf-time {
-      margin-top: 10px; display: flex; align-items: center; gap: 8px;
+      margin-top: 10px; display: flex; align-items: center; gap: 6px;
       font-weight: 400; font-size: 18px; color: #9F9F9F;
       font-variant-numeric: tabular-nums;
     }
     .sf-time svg { width: 16px; height: 16px; flex-shrink: 0; }
-    .sf-time .city { margin-left: 6px; }
+    .sf-time .clock { display: inline-flex; align-items: baseline; }
+    .sf-time .period { font-size: 0.7em; margin-left: 3px; letter-spacing: 0.02em; }
+    .sf-time .city { margin-left: 10px; }
+    .sf-name svg { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .sf-name svg:hover { transform: rotate(72deg); }
     .sf-time .blink { animation: sf-blink 1s steps(2, start) infinite; }
     @keyframes sf-blink { to { visibility: hidden; } }
     .sf-links { display: flex; gap: 28px; align-items: center; }
@@ -228,7 +232,7 @@
       .sf-time { font-size: 16px; }
       .sf-bottom { margin: 0 -20px; padding: 22px 20px; font-size: 14px; }
     }
-    @media (prefers-reduced-motion: reduce) { .sf-time .blink { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .sf-time .blink { animation: none; } .sf-name svg { transition: none; } .sf-name svg:hover { transform: none; } }
 
     /* ---- NDA modal ---- */
     .case-card[role="button"]:focus-visible { outline: 1px solid #fff; outline-offset: 8px; border-radius: 4px; }
@@ -911,6 +915,14 @@
       );
     }
 
+    function CloudIcon() {
+      return (
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4.6 12.6h6.9a2.9 2.9 0 0 0 .35-5.78A3.9 3.9 0 0 0 4.4 7.7a2.45 2.45 0 0 0 .2 4.9z" />
+        </svg>
+      );
+    }
+
     function MoonIcon() {
       return (
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" aria-hidden="true">
@@ -935,8 +947,8 @@
       }, []);
       return (
         <p className="sf-time" aria-label={`Local time in Berlin: ${now.h}:${now.m} ${now.period}`}>
-          {now.day ? <SunIcon /> : <MoonIcon />}
-          <span aria-hidden="true">{now.h}<span className="blink">:</span>{now.m} {now.period}</span>
+          {now.day ? <CloudIcon /> : <MoonIcon />}
+          <span className="clock" aria-hidden="true">{now.h}<span className="blink">:</span>{now.m}<span className="period">{now.period}</span></span>
           <span className="city" aria-hidden="true">Berlin, Germany</span>
         </p>
       );
@@ -961,7 +973,7 @@
             <div>
               <div className="sf-name">
                 <svg viewBox="56 56 400 400" aria-hidden="true"><defs><mask id="flower-hole-footer"><rect width="512" height="512" fill="#fff"/><ellipse cx="260" cy="259" rx="46" ry="51.52" transform="rotate(-20 260 259)" fill="#000"/></mask></defs><g fill="currentColor" mask="url(#flower-hole-footer)"><ellipse cx="248.7" cy="152.3" rx="92" ry="86.5" transform="rotate(-4 248.7 152.3)"/><ellipse cx="348.6" cy="218.6" rx="95.7" ry="83" transform="rotate(68 348.6 218.6)"/><ellipse cx="324.9" cy="338.1" rx="89.2" ry="89.1" transform="rotate(140 324.9 338.1)"/><ellipse cx="202" cy="342.4" rx="93.8" ry="84.8" transform="rotate(212 202 342.4)"/><ellipse cx="153.1" cy="230.3" rx="91.1" ry="88.2" transform="rotate(284 153.1 230.3)"/><circle cx="256" cy="256" r="94"/></g></svg>
-                Ana Biriukova
+                Good seeing you here.
               </div>
               <BerlinTime />
             </div>
