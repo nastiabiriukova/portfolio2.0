@@ -208,7 +208,7 @@
     }
     .sf-time svg { width: 16px; height: 16px; flex-shrink: 0; }
     .sf-time .clock { display: inline-flex; align-items: baseline; }
-    .sf-time .period { font-size: 0.7em; margin-left: 3px; letter-spacing: 0.02em; }
+    .sf-time .period { margin-left: 0.25em; }
     .sf-time .city { margin-left: 10px; }
     .sf-name svg { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
     .sf-name svg:hover { transform: rotate(72deg); }
@@ -917,7 +917,7 @@
 
     function CloudIcon() {
       return (
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d="M4.6 12.6h6.9a2.9 2.9 0 0 0 .35-5.78A3.9 3.9 0 0 0 4.4 7.7a2.45 2.45 0 0 0 .2 4.9z" />
         </svg>
       );
@@ -936,7 +936,7 @@
       const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", hour: "numeric", minute: "2-digit", hour12: true }).formatToParts(d);
       const get = (type) => (parts.find((p) => p.type === type) || {}).value || "";
       const h24 = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hourCycle: "h23" }).format(d));
-      return { h: get("hour"), m: get("minute"), period: get("dayPeriod").toUpperCase(), day: h24 >= 6 && h24 < 18 };
+      return { h: get("hour"), m: get("minute"), period: get("dayPeriod").toLowerCase(), day: h24 >= 6 && h24 < 18 };
     }
 
     function BerlinTime() {
