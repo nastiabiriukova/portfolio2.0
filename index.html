@@ -10,7 +10,7 @@
     <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="https://www.figma.com/api/mcp/asset/f354a8ce-fc48-415c-80ef-ad2eb8be538d" fetchpriority="high" />
   <link rel="preload" as="image" href="https://www.figma.com/api/mcp/asset/ac0b9208-cc15-4d25-a000-e08d7edb4fe6" fetchpriority="high" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -92,12 +92,13 @@
       font-weight: 500; font-size: 32px; line-height: 1.25;
       letter-spacing: -0.64px;
     }
-    .hero-name {
-      display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
-      gap: 0.15em; width: 100%; text-transform: uppercase;
-      font-weight: 500; letter-spacing: -0.01em; text-align: center;
+    .hero-name { width: 100%; text-align: center; overflow: visible; }
+    .hero-name > span {
+      display: inline-block; white-space: nowrap;
+      font-family: 'Space Grotesk', 'Inter Tight', sans-serif; font-weight: 500;
+      text-transform: uppercase; letter-spacing: -0.06em; margin-right: -0.06em;
+      line-height: 0.8;
     }
-    .hero-name span { font-size: clamp(80px, 13.2vw, 190px); line-height: 0.87; }
 
     /* ---- Cases ---- */
     .cases {
@@ -706,6 +707,50 @@
       );
     }
 
+    /* ========== FIT-TO-WIDTH NAME ========== */
+    function FitName({ parts, label }) {
+      const boxRef = useRef(null);
+      const textRef = useRef(null);
+      const [size, setSize] = useState(null);
+
+      React.useLayoutEffect(() => {
+        const fit = () => {
+          const box = boxRef.current, el = textRef.current;
+          if (!box || !el) return;
+          const prev = el.style.fontSize;
+          el.style.fontSize = "100px";
+          const w = el.getBoundingClientRect().width - 6; // minus trailing letter-spacing (0.06em)
+          el.style.fontSize = prev;
+          if (w > 0) setSize((box.clientWidth / w) * 100);
+        };
+        fit();
+        const ro = new ResizeObserver(fit);
+        ro.observe(boxRef.current);
+        if (document.fonts) {
+          document.fonts.load('500 100px "Space Grotesk"').then(fit).catch(() => {});
+          document.fonts.ready.then(fit);
+        }
+        return () => ro.disconnect();
+      }, []);
+
+      return (
+        <h1 className="hero-name" ref={boxRef} aria-label={label}>
+          <motion.span
+            ref={textRef}
+            aria-hidden="true"
+            style={{ fontSize: size ? size + "px" : "13vw", visibility: size ? "visible" : "hidden" }}
+            initial={{ opacity: 0, y: 80 }}
+            animate={size ? { opacity: 1, y: 0 } : { opacity: 0, y: 80 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+          >
+            {parts.map((p, i) => (
+              <span key={p} style={i ? { marginLeft: "0.14em" } : undefined}>{p}</span>
+            ))}
+          </motion.span>
+        </h1>
+      );
+    }
+
     /* ========== HERO ========== */
     function Hero() {
       return (
@@ -716,26 +761,11 @@
             </ScrollReveal>
             <ScrollReveal custom={1}>
               <p className="hero-bio">
-                Berlin-based product designer with 3+ years of experience—combining field research with <span style={{ whiteSpace: "nowrap" }}>AI-assisted</span> coding to help growing teams ship faster.
+                Berlin-based product designer with 3+ years of experience, combining field research with <span style={{ whiteSpace: "nowrap" }}>AI-assisted</span> coding to help growing teams ship faster.
               </p>
             </ScrollReveal>
           </div>
-          <div className="hero-name">
-            <motion.span
-              initial={{ opacity: 0, y: 80 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-            >
-              Ana
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 80 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.45 }}
-            >
-              BIRIUKOVA
-            </motion.span>
-          </div>
+          <FitName parts={["Ana", "Biriukova"]} label="Ana Biriukova" />
         </section>
       );
     }
