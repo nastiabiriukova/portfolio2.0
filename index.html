@@ -190,50 +190,6 @@
       width: 275px; flex-shrink: 0; font-weight: 500;
     }
 
-    /* ---- Footer ---- */
-    .site-footer { padding: 72px 40px 0; display: flex; flex-direction: column; }
-    .sf-top {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 32px; flex-wrap: wrap; padding-bottom: 72px;
-    }
-    .sf-name {
-      display: flex; align-items: center; gap: 12px;
-      font-weight: 500; font-size: 32px; line-height: 1.2; letter-spacing: -0.64px;
-    }
-    .sf-name svg { width: 30px; height: 30px; flex-shrink: 0; }
-    .sf-time {
-      margin-top: 10px; display: flex; align-items: center; gap: 6px;
-      font-weight: 400; font-size: 18px; color: #9F9F9F;
-      font-variant-numeric: tabular-nums;
-    }
-    .sf-time svg { width: 16px; height: 16px; flex-shrink: 0; }
-    .sf-time .clock { display: inline-flex; align-items: baseline; }
-    .sf-time .period { margin-left: 0.25em; }
-    .sf-time .city { margin-left: 10px; }
-    .sf-name svg { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
-    .sf-name svg:hover { transform: rotate(72deg); }
-    .sf-time .blink { animation: sf-blink 1s steps(2, start) infinite; }
-    @keyframes sf-blink { to { visibility: hidden; } }
-    .sf-links { display: flex; gap: 28px; align-items: center; }
-    .sf-links a { display: inline-flex; color: #fff; opacity: 0.8; transition: opacity 0.2s; }
-    .sf-links a:hover, .sf-links a:focus-visible { opacity: 1; }
-    .sf-links a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
-    .sf-links svg { width: 28px; height: 28px; }
-    .sf-bottom {
-      margin: 0 -40px; padding: 28px 40px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      text-align: center; font-size: 16px; color: #9F9F9F;
-    }
-    @media (max-width: 768px) {
-      .site-footer { padding: 48px 20px 0; }
-      .sf-top { padding-bottom: 48px; }
-      .sf-name { font-size: 24px; }
-      .sf-name svg { width: 24px; height: 24px; }
-      .sf-time { font-size: 16px; }
-      .sf-bottom { margin: 0 -20px; padding: 22px 20px; font-size: 14px; }
-    }
-    @media (prefers-reduced-motion: reduce) { .sf-time .blink { animation: none; } .sf-name svg { transition: none; } .sf-name svg:hover { transform: none; } }
-
     /* ---- NDA modal ---- */
     .case-card[role="button"]:focus-visible { outline: 1px solid #fff; outline-offset: 8px; border-radius: 4px; }
     .modal-backdrop {
@@ -375,6 +331,8 @@
 </head>
 <body>
   <div id="root"></div>
+  <div id="site-footer"></div>
+  <script src="/footer.js" defer></script>
 
   <script type="text/babel" data-type="module">
     const { motion, useInView, useAnimation, AnimatePresence } = window["framer-motion"] || window.Motion;
@@ -903,91 +861,6 @@
       );
     }
 
-    /* ========== FOOTER ========== */
-    const LAST_UPDATED_FALLBACK = "2026-12-21T12:00:00Z";
-
-    function SunIcon() {
-      return (
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" aria-hidden="true">
-          <circle cx="8" cy="8" r="2.8" />
-          <path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" />
-        </svg>
-      );
-    }
-
-    function CloudIcon() {
-      return (
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path d="M4.6 12.6h6.9a2.9 2.9 0 0 0 .35-5.78A3.9 3.9 0 0 0 4.4 7.7a2.45 2.45 0 0 0 .2 4.9z" />
-        </svg>
-      );
-    }
-
-    function MoonIcon() {
-      return (
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" aria-hidden="true">
-          <path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7z" />
-        </svg>
-      );
-    }
-
-    function berlinNow() {
-      const d = new Date();
-      const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", hour: "numeric", minute: "2-digit", hour12: true }).formatToParts(d);
-      const get = (type) => (parts.find((p) => p.type === type) || {}).value || "";
-      const h24 = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", hourCycle: "h23" }).format(d));
-      return { h: get("hour"), m: get("minute"), period: get("dayPeriod").toLowerCase(), day: h24 >= 6 && h24 < 18 };
-    }
-
-    function BerlinTime() {
-      const [now, setNow] = useState(berlinNow);
-      useEffect(() => {
-        const id = setInterval(() => setNow(berlinNow()), 10000);
-        return () => clearInterval(id);
-      }, []);
-      return (
-        <p className="sf-time" aria-label={`Local time in Berlin: ${now.h}:${now.m} ${now.period}`}>
-          {now.day ? <CloudIcon /> : <MoonIcon />}
-          <span className="clock" aria-hidden="true">{now.h}<span className="blink">:</span>{now.m}<span className="period">{now.period}</span></span>
-          <span className="city" aria-hidden="true">Berlin, Germany</span>
-        </p>
-      );
-    }
-
-    function formatDate(iso) {
-      return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "Europe/Berlin" });
-    }
-
-    function Footer() {
-      const [updated, setUpdated] = useState(LAST_UPDATED_FALLBACK);
-      useEffect(() => {
-        fetch("https://api.github.com/repos/nastiabiriukova/portfolio2.0/commits?per_page=1")
-          .then((r) => (r.ok ? r.json() : null))
-          .then((j) => { const d = j && j[0] && j[0].commit && j[0].commit.committer && j[0].commit.committer.date; if (d) setUpdated(d); })
-          .catch(() => {});
-      }, []);
-
-      return (
-        <footer className="site-footer" id="contact">
-          <div className="sf-top">
-            <div>
-              <div className="sf-name">
-                <svg viewBox="56 56 400 400" aria-hidden="true"><defs><mask id="flower-hole-footer"><rect width="512" height="512" fill="#fff"/><ellipse cx="260" cy="259" rx="46" ry="51.52" transform="rotate(-20 260 259)" fill="#000"/></mask></defs><g fill="currentColor" mask="url(#flower-hole-footer)"><ellipse cx="248.7" cy="152.3" rx="92" ry="86.5" transform="rotate(-4 248.7 152.3)"/><ellipse cx="348.6" cy="218.6" rx="95.7" ry="83" transform="rotate(68 348.6 218.6)"/><ellipse cx="324.9" cy="338.1" rx="89.2" ry="89.1" transform="rotate(140 324.9 338.1)"/><ellipse cx="202" cy="342.4" rx="93.8" ry="84.8" transform="rotate(212 202 342.4)"/><ellipse cx="153.1" cy="230.3" rx="91.1" ry="88.2" transform="rotate(284 153.1 230.3)"/><circle cx="256" cy="256" r="94"/></g></svg>
-                Good seeing you here.
-              </div>
-              <BerlinTime />
-            </div>
-            <nav className="sf-links" aria-label="Contact links">
-              <a href="mailto:nastia.biriukova@gmail.com" aria-label="Email" title="Email"><AtIcon /></a>
-              <a href="https://www.linkedin.com/in/ana-biriukova/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><LinkedInSolidIcon hole="#0F0F0F" /></a>
-              <a href="https://dribbble.com/Biriukova77" target="_blank" rel="noopener" aria-label="Dribbble" title="Dribbble"><DribbbleBallIcon /></a>
-            </nav>
-          </div>
-          <p className="sf-bottom">Last updated — {formatDate(updated)}</p>
-        </footer>
-      );
-    }
-
     /* ========== APP ========== */
     function App() {
       return (
@@ -996,7 +869,6 @@
           <Hero />
           <Cases />
           <Posters />
-          <Footer />
         </div>
       );
     }

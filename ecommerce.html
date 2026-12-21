@@ -186,6 +186,8 @@
 </head>
 <body>
   <div id="root"></div>
+  <div id="site-footer"></div>
+  <script src="/footer.js" defer></script>
   <script type="text/babel">
     const { motion, useInView } = window["framer-motion"] || window.Motion;
     const { useRef, useState, useEffect } = React;
@@ -429,22 +431,7 @@
           </SR>
 
           {/* Footer */}
-          <footer className="footer">
-            <div className="footer-top">
-              <div className="footer-cta">let's<br/>talk</div>
-              <div className="footer-right">
-                <SR variants={fadeIn} custom={1}>
-                  <div className="footer-socials">
-                    <a className="social-link filled" href="mailto:nastia.biriukova@gmail.com"><MailIcon color="#0F0F0F" /> Mail</a>
-                    <a className="social-link outlined" href="https://www.linkedin.com/in/ana-biriukova/" target="_blank" rel="noopener">LinkedIn</a>
-                    <a className="social-link outlined" href="https://dribbble.com/Biriukova77" target="_blank" rel="noopener"><DribbbleIcon /> Dribble</a>
-                  </div>
-                </SR>
-                <SR variants={fadeUp} custom={2}><p className="footer-availability">Available for full-time and part-time roles, freelance projects, or casual coffee chats in Berlin.</p></SR>
-              </div>
-            </div>
-            <SR variants={fadeIn}><div className="footer-bottom"><span>&copy; By Anastasiia Biriukova</span><span>2026</span></div></SR>
-          </footer>
+          <React.Fragment></React.Fragment>
         </div>
       );
     }
