@@ -288,7 +288,14 @@
       .footer-availability { font-size: 22px; }
       .footer-bottom { flex-direction: column; gap: 8px; align-items: flex-start; }
     }
-  </style>
+  
+    /* ---- Flower logo ---- */
+    .flower-link { display: inline-flex; color: #fff; }
+    .flower-mark { display: block; width: 30px; height: 30px; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .flower-link:hover .flower-mark { transform: rotate(72deg); }
+    @media (max-width: 768px) { .flower-mark { width: 26px; height: 26px; } }
+    @media (prefers-reduced-motion: reduce) { .flower-mark { transition: none; } .flower-link:hover .flower-mark { transform: none; } }
+</style>
 </head>
 <body>
   <div id="root"></div>
@@ -326,7 +333,7 @@
       return (
         <motion.header className="header" initial={{y:-113}} animate={{y:0}} transition={{duration:0.7,ease:[0.22,1,0.36,1]}}
           style={{boxShadow:scrolled?"0 1px 0 rgba(255,255,255,0.06)":"none"}}>
-          <div className="header-logo"><a href="index.html">AB</a></div>
+          <div className="header-logo"><a href="index.html" className="flower-link" aria-label="Ana Biriukova, home"><svg className="flower-mark" viewBox="56 56 400 400" aria-hidden="true"><defs><mask id="flower-hole"><rect width="512" height="512" fill="#fff"/><ellipse cx="260" cy="259" rx="46" ry="51.52" transform="rotate(-20 260 259)" fill="#000"/></mask></defs><g fill="currentColor" mask="url(#flower-hole)"><ellipse cx="248.7" cy="152.3" rx="92" ry="86.5" transform="rotate(-4 248.7 152.3)"/><ellipse cx="348.6" cy="218.6" rx="95.7" ry="83" transform="rotate(68 348.6 218.6)"/><ellipse cx="324.9" cy="338.1" rx="89.2" ry="89.1" transform="rotate(140 324.9 338.1)"/><ellipse cx="202" cy="342.4" rx="93.8" ry="84.8" transform="rotate(212 202 342.4)"/><ellipse cx="153.1" cy="230.3" rx="91.1" ry="88.2" transform="rotate(284 153.1 230.3)"/><circle cx="256" cy="256" r="94"/></g></svg></a></div>
           <nav className="header-nav">
             <a href="index.html#cases">Cases</a>
             <a href="index.html#posters">Posters</a>

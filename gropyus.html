@@ -21,6 +21,13 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 p+p{margin-top:20px}
 .mute{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+    /* ---- Flower logo ---- */
+    .flower-link { display: inline-flex; color: #fff; }
+    .flower-mark { display: block; width: 30px; height: 30px; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .flower-link:hover .flower-mark { transform: rotate(72deg); }
+    @media (max-width: 768px) { .flower-mark { width: 26px; height: 26px; } }
+    @media (prefers-reduced-motion: reduce) { .flower-mark { transition: none; } .flower-link:hover .flower-mark { transform: none; } }
 </style>
 </head>
 <body>
@@ -32,7 +39,7 @@ p+p{margin-top:20px}
 .nav a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:#fff;transition:width .3s}.nav a:hover::after{width:100%}
 @media(max-width:768px){.header{height:64px;padding:0 20px}.logo{font-size:30px}.nav a{font-size:14px}}
 </style>
-<header class="header"><div class="logo"><a href="./">AB</a></div><nav class="nav"><a href="./#cases">Cases</a><a href="./#posters">Posters</a><a href="./#contact">Contact</a></nav></header>
+<header class="header"><div class="logo"><a href="./" class="flower-link" aria-label="Ana Biriukova, home"><svg class="flower-mark" viewBox="56 56 400 400" aria-hidden="true"><defs><mask id="flower-hole"><rect width="512" height="512" fill="#fff"/><ellipse cx="260" cy="259" rx="46" ry="51.52" transform="rotate(-20 260 259)" fill="#000"/></mask></defs><g fill="currentColor" mask="url(#flower-hole)"><ellipse cx="248.7" cy="152.3" rx="92" ry="86.5" transform="rotate(-4 248.7 152.3)"/><ellipse cx="348.6" cy="218.6" rx="95.7" ry="83" transform="rotate(68 348.6 218.6)"/><ellipse cx="324.9" cy="338.1" rx="89.2" ry="89.1" transform="rotate(140 324.9 338.1)"/><ellipse cx="202" cy="342.4" rx="93.8" ry="84.8" transform="rotate(212 202 342.4)"/><ellipse cx="153.1" cy="230.3" rx="91.1" ry="88.2" transform="rotate(284 153.1 230.3)"/><circle cx="256" cy="256" r="94"/></g></svg></a></div><nav class="nav"><a href="./#cases">Cases</a><a href="./#posters">Posters</a><a href="./#contact">Contact</a></nav></header>
 
 <style>
 .hero{padding:180px 60px 0;max-width:1440px;margin:0 auto}
